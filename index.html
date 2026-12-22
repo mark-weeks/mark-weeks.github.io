@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore eleven scales, solve puzzles together and speak to the places you visit. Enfolded is an open-source game in invitation-only testing.">
+  <meta name="description" content="Explore a shared universe with other players and AI travelers. Talk to planets, solve puzzles and leave changes for others to discover. Play by invitation.">
   <meta name="color-scheme" content="light">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Enfolded — a shared, persistent world">
-  <meta property="og:description" content="Explore eleven scales, solve puzzles together and speak to the places you visit. Enfolded is an open-source game in invitation-only testing.">
+  <meta property="og:description" content="Explore a shared universe with other players and AI travelers. Talk to planets, solve puzzles and leave changes for others to discover. Play by invitation.">
   <meta property="og:url" content="https://mark-weeks.github.io/">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -65,7 +65,7 @@
     h3 { font-size: 1.75rem; margin: .45rem 0 .75rem; }
     .lead { font-size: clamp(1.1rem, 1.5vw, 1.25rem); margin: 1.4rem 0 1.7rem; }
 
-    header, nav, .brand, footer, .formats, .links {
+    header, nav, .brand, footer, .trailer figcaption, .links {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
@@ -85,7 +85,7 @@
     .hero { grid-template-columns: 38% 57%; align-items: center; }
     .columns { grid-template-columns: 30% 1fr; }
     .columns > div { max-width: 43rem; }
-    .gallery { grid-template-columns: repeat(3, 1fr); column-gap: 2.5%; margin-top: 2rem; }
+    .gallery { grid-template-columns: repeat(3, 1fr); gap: 2.1rem 2.5%; margin-top: 2rem; }
 
     .status {
       display: inline-flex;
@@ -96,6 +96,7 @@
     }
 
     .status::before {
+      flex: none;
       content: "";
       width: .55rem;
       height: .55rem;
@@ -114,40 +115,94 @@
     }
 
     video { aspect-ratio: auto 16 / 9; object-fit: contain; }
-    .trailer { font-size: .9rem; }
-    .formats { justify-content: space-between; margin-top: .8rem; gap: .3rem 1rem; }
-    .formats span { display: flex; gap: .9rem; }
-    details { margin-top: .5rem; }
+    .trailer { font-size: .92rem; }
+    .trailer figcaption { margin-top: .8rem; justify-content: space-between; }
+    .trailer strong { font-size: 1rem; }
+    .trailer summary { padding-block: .35rem; }
+    .trailer details { margin: 0; }
+    .trailer details[open] { width: 100%; }
+    .links { margin-top: 1.5rem; }
+    details { margin-top: .6rem; }
     summary { cursor: pointer; width: fit-content; }
     details p { margin-top: .75rem; }
 
-    .gallery a { display: block; cursor: zoom-in; }
-    .gallery a:hover img { outline: 3px solid var(--copper); outline-offset: 3px; }
-    .scale {
+    .intro { max-width: 54rem; }
+    .eyebrow {
       display: block;
-      margin-top: 1.25rem;
+      margin-bottom: .7rem;
       font: 650 .78rem/1.4 system-ui, sans-serif;
       color: var(--copper);
       letter-spacing: .14em;
       text-transform: uppercase;
     }
 
-    .gallery figcaption { color: #45392f; }
-    .gallery h3 { color: var(--ink); }
-    .links { margin-top: 1.5rem; }
+    .gallery figure { display: flex; flex-direction: column; }
+    .gallery a { display: block; overflow: hidden; border-radius: .5rem; cursor: zoom-in; }
+    .gallery a:hover, .receipt a:hover { outline: 2px solid var(--copper); outline-offset: 3px; }
+    .gallery img { border-radius: 0; }
+    .modes p { margin-bottom: 1.4rem; }
+    .modes h3 { font-size: 2.1rem; color: var(--copper); }
+
+    /* Show readable details of each interaction. The links open the complete captures. */
+    .modes a { margin-top: auto; }
+    .modes img { aspect-ratio: 16 / 9; object-fit: cover; }
+    .modes .speak { object-position: center 72%; }
+    .modes .puzzle { padding: 9.5% 4%; object-position: center 16%; background: #181e1d; }
+    .modes .act { padding: 2% 4%; object-position: center 50%; background: #152122; }
+
+    /* The game scene occupies the top left 992 by 660 pixels of each 1440px screenshot. */
+    .journey a { aspect-ratio: 3 / 2; background: var(--ink); }
+    .journey img { width: 146%; max-width: none; }
+    .journey .eyebrow { margin: 1rem 0 .3rem; }
+    .journey p { color: #45392f; }
+    .map { font-weight: 600; }
+    .story { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem 6%; align-items: center; }
+    .story h2 { margin-bottom: 1.3rem; }
+    .receipt { max-width: 28rem; }
+    .receipt a { display: block; cursor: zoom-in; }
+    .receipt img { width: 100%; display: block; height: auto; }
+    .receipt figcaption { margin-top: .7rem; font-size: .9rem; color: #55483c; }
+
+    .invitation {
+      color: var(--paper);
+      background: linear-gradient(90deg, #19120dfc 0%, #19120df2 45%, #19120d40),
+                  #19120d url("/media/orchard.jpg") center / cover;
+      padding-inline: clamp(1.5rem, 5vw, 4.5rem);
+      border-radius: .6rem;
+      border: 0;
+    }
+
+    .invitation > div { max-width: min(36rem, 64%); }
+    .invitation .eyebrow, .invitation a { color: #f6c184; }
+    .invitation a:focus-visible { outline-color: #f6c184; }
+    .invitation h2 { margin-bottom: 1.5rem; text-wrap: balance; }
+    .invitation + section { border: 0; }
     footer { border-top: 1px solid var(--line); padding-bottom: 2.5rem; }
 
     @media (max-width: 58rem) {
       body { max-width: 42rem; }
-      .hero, .columns, .gallery { grid-template-columns: 1fr; }
+      .hero, .columns, .modes, .story { grid-template-columns: 1fr; }
       .columns { gap: 1rem; }
       h1 { font-size: clamp(2.8rem, 10vw, 4.5rem); }
-      .gallery { gap: 2.75rem; }
+      .journey { grid-template-columns: repeat(2, 1fr); }
+      .modes figure { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: center; }
+      .modes a { margin: 0; }
+      .modes p { margin-bottom: 0; }
+      .invitation { background-image: linear-gradient(#19120deb, #19120dd9), url("/media/orchard.jpg"); }
+      .invitation > div { max-width: none; }
     }
 
     @media (max-width: 36rem) {
       nav { width: 100%; justify-content: space-between; gap: .5rem; font-size: .875rem; }
       video { aspect-ratio: auto 9 / 16; max-width: 22rem; margin-inline: auto; }
+      .trailer figcaption { gap: .1rem 1rem; }
+      .journey, .modes figure { grid-template-columns: 1fr; }
+      .gallery { margin-top: 1.4rem; }
+      .modes figure { gap: 1rem; }
+    }
+
+    @media (max-width: 22rem) {
+      nav { font-size: .8125rem; }
     }
   </style>
 </head>
@@ -155,7 +210,8 @@
   <header>
     <div class="brand"><img src="/favicon.svg" width="44" height="44" alt="">Enfolded</div>
     <nav aria-label="Main">
-      <a href="#world">The world</a>
+      <a href="#world">How to play</a>
+      <a href="#scales">The world</a>
       <a href="#testing">Playtesting</a>
       <a href="https://github.com/mark-weeks/hello-nested-worlds-adventure">GitHub</a>
     </nav>
@@ -165,8 +221,8 @@
       <div>
         <h1 id="intro">One world, <em>eleven scales.</em></h1>
         <p class="lead">A planet takes 8.3 hours to turn. You could slow its spin. But what if you asked the planet first?</p>
-        <p>In Enfolded, people and AI travelers share a world that remembers what they do, from the multiverse down to a single particle.</p>
-        <p><a class="status" href="#testing">Invitation-only playtesting</a></p>
+        <p>Enfolded is a multiplayer exploration and puzzle game. You share a universe with other people and AI travelers. What you change becomes part of the world they discover.</p>
+        <p><a class="status" href="#testing">Play by invitation</a></p>
       </div>
       <figure class="trailer">
         <video controls playsinline preload="none" width="1920" height="1080"
@@ -175,12 +231,10 @@
           <source src="/media/enfolded.mp4" type="video/mp4">
         </video>
         <figcaption>
-          <div class="formats">
-            <strong>Game trailer · 40 seconds</strong>
-            <span><a href="/media/enfolded.mp4">Landscape</a><a href="/media/enfolded-vertical.mp4">Portrait</a></span>
-          </div>
+          <strong>Watch the trailer · 40 seconds</strong>
           <details>
-            <summary>Read the trailer</summary>
+            <summary>Transcript and video links</summary>
+            <p><a href="/media/enfolded.mp4">Landscape MP4</a> · <a href="/media/enfolded-vertical.mp4">Portrait MP4</a></p>
             <p>Instrumental music plays. Ten thousand people live on Still Shadow Refuge, a planet with an 8.3-hour day. A traveler considers slowing its spin and asks, “Would you like a longer day?”</p>
             <p>The planet replies, “No—I’m content with my short 8.3-hour day. The cloud forest gets its light in a quick, gentle measure, and my one moon keeps the long breathing of the rain in step.”</p>
             <p>A slower spin could ripple out to the galaxy. The traveler leaves the day alone and heads below the steppe. A sealed room gives them four tries to find a three-digit code. The room opens for everyone. Eleven other places feel the change.</p>
@@ -190,60 +244,129 @@
       </figure>
     </section>
 
-    <section id="world" aria-labelledby="inside">
-      <h2 id="inside">Inside a single room</h2>
-      <p class="lead">Step into the gallery, then into the instrument it holds. Go deeper still to reach a molecule.</p>
-      <div class="gallery">
+    <section id="world" aria-labelledby="first">
+      <span class="eyebrow">Your first few minutes</span>
+      <h2 id="first">You arrive in a world already in motion.</h2>
+      <p class="lead intro">You might start in a gallery someone has just illuminated. Read what’s changed, follow a passage or stay and explore. Wherever you land, you have three ways to play.</p>
+      <div class="gallery modes">
+        <figure>
+          <figcaption>
+            <h3>Speak</h3>
+            <p>Ask a planet if it wants a longer day, or talk to a nearby AI traveler. These exchanges become part of the world’s shared history.</p>
+          </figcaption>
+          <a href="/media/conversation.jpg"><img class="speak" src="/media/conversation.jpg" width="1080" height="1920" loading="lazy"
+            alt="Open the trailer still. The planet says its short day gives the cloud forest just enough light."></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <h3>Puzzle</h3>
+            <p>Try a riddle or crack a lock. Travelers share a pool of guesses. Unlock a room and it opens for everyone.</p>
+          </figcaption>
+          <a href="/media/puzzle.png"><img class="puzzle" src="/media/puzzle.png" width="798" height="1066" loading="lazy"
+            alt="Open the full puzzle. A box without hinges, key or lid, yet golden treasure inside is hid. What am I?"></a>
+        </figure>
+        <figure>
+          <figcaption>
+            <h3>Act</h3>
+            <p>Try to mend an instrument or slow a planet’s spin. Another traveler might change the conditions before your action takes effect.</p>
+          </figcaption>
+          <a href="/media/act.png"><img class="act" src="/media/act.png" width="798" height="964" loading="lazy"
+            alt="Open the Act panel showing Mend, Engrave, Fracture and Polish for an object."></a>
+        </figure>
+      </div>
+    </section>
+
+    <section id="scales" aria-labelledby="inside">
+      <h2 id="inside">How deep will you go?</h2>
+      <p class="lead intro">From a multiverse to a single particle, every place holds a question of its own. Follow one path inward through six of the eleven scales.</p>
+      <p>Open any scene for the full game view or <a class="map" href="/media/map.jpg">view the world map</a>.</p>
+      <div class="gallery journey">
+        <figure>
+          <a href="/media/galaxy.jpg"><img src="/media/galaxy.jpg" width="1440" height="900" loading="lazy"
+            alt="Open Mossbound Bell Disc in a full screenshot. A stream of stars curves around a glowing core."></a>
+          <figcaption>
+            <span class="eyebrow">Galaxy</span>
+            <p>Find a planetary system among the stars of Mossbound Bell Disc.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="/media/planet.jpg"><img src="/media/planet.jpg" width="1440" height="900" loading="lazy"
+            alt="Open Quiet Salt Anchorage in a full screenshot. Moons rise over the rim of a volcanic world."></a>
+          <figcaption>
+            <span class="eyebrow">Planet</span>
+            <p>On Quiet Salt Anchorage, a day lasts 77.7 hours. Descend to the orchard terraces.</p>
+          </figcaption>
+        </figure>
         <figure>
           <a href="/media/gallery.jpg"><img src="/media/gallery.jpg" width="1440" height="900" loading="lazy"
-            alt="Full screenshot of Broken Ember Gallery with its letter puzzle and two unsolved rooms in the constellation"></a>
+            alt="Open Broken Ember Gallery in a full screenshot. Light falls through tall arches onto a glowing instrument."></a>
           <figcaption>
-            <span class="scale">Room</span>
-            <h3>Broken Ember Gallery</h3>
-            <p>Everyone shares the same puzzle and the same pool of attempts. Solve it and your name stays with the answer. Solve every room in the region together to light its constellation.</p>
+            <span class="eyebrow">Room</span>
+            <p>Step into Broken Ember Gallery. What’s glowing at the far end of the hall?</p>
           </figcaption>
         </figure>
         <figure>
           <a href="/media/instrument.jpg"><img src="/media/instrument.jpg" width="1440" height="900" loading="lazy"
-            alt="Full screenshot of the glowing Elder River Instrument with options to mend, engrave, fracture or polish it"></a>
+            alt="Open Elder River Instrument in a full screenshot. Golden threads spiral through a damaged instrument."></a>
           <figcaption>
-            <span class="scale">Object</span>
-            <h3>Elder River Instrument</h3>
-            <p>The instrument is damaged. Try to mend it, then check what changed. The next traveler will find the instrument as you left it.</p>
+            <span class="eyebrow">Object</span>
+            <p>Look inside the Elder River Instrument and follow a thread of its woven light.</p>
           </figcaption>
         </figure>
         <figure>
           <a href="/media/molecule.jpg"><img src="/media/molecule.jpg" width="1440" height="900" loading="lazy"
-            alt="Full screenshot of the helical Distant River Chain with actions to change its bonds and shape"></a>
+            alt="Open Distant River Chain in a full screenshot. A double spiral of golden bonds."></a>
           <figcaption>
-            <span class="scale">Molecule</span>
-            <h3>Distant River Chain</h3>
-            <p>Follow a thread of the instrument down to its bonds. Try folding the molecule or breaking a bond. A strong enough change can travel back out through the world around it.</p>
+            <span class="eyebrow">Molecule</span>
+            <p>Three bonds hold the Distant River Chain together. Follow one down to an atom.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="/media/atom.jpg"><img src="/media/atom.jpg" width="1440" height="900" loading="lazy"
+            alt="Open Distant Tide Nuclide in a full screenshot. An electron circles the bright center of an atom."></a>
+          <figcaption>
+            <span class="eyebrow">Atom</span>
+            <p>Excite the Distant Tide Nuclide or go one step deeper to a subatomic particle.</p>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="columns" aria-labelledby="return">
-      <h2 id="return">When you return</h2>
+    <section class="story" aria-labelledby="history">
       <div>
-        <p>Choose a traveler name and one of 16 avatars. Come back on another device and you’ll pick up where you left off. Your private Journal keeps your notes, your home bookmark and the puzzles you helped solve.</p>
-        <p>Ask a place what it remembers, or speak with an AI traveler nearby. These exchanges become part of the world’s shared history. Other players can read them too.</p>
+        <h2 id="history">Every action has a history.</h2>
+        <p>When Rowan found the Elder River Instrument, its woven light was damaged. Rowan chose <strong>Mend</strong>. The instrument improved from “damaged” to “worn.” The repair held through the next visit.</p>
+        <p>Open <strong>Recent actions</strong> to see how an attempt turned out. A change can travel beyond the instrument into the room that holds it, long after you’ve moved on.</p>
+      </div>
+      <figure class="receipt">
+        <a href="/media/receipt.png"><img src="/media/receipt.png" width="798" height="338" loading="lazy"
+          alt="Open Rowan’s result. Mend takes hold, the material settles at worn and more consequences are travelling."></a>
+        <figcaption>Rowan’s repair in a local game of Enfolded.</figcaption>
+      </figure>
+    </section>
+
+    <section class="columns" aria-labelledby="return">
+      <h2 id="return">The world goes on without you.</h2>
+      <div>
+        <p>Imagine coming back to find that someone solved the puzzle you left behind. One room remains. Answer its question and the whole region’s constellation lights up, with each solver’s name beside their answer.</p>
+        <p>Choose a traveler name and one of 16 avatars. Your invitation brings you back where you left off, even on another device. Your private Journal keeps your notes, your home bookmark and the puzzles you solved.</p>
       </div>
     </section>
 
-    <section id="testing" class="columns" aria-labelledby="access">
-      <h2 id="access">Playtesting</h2>
+    <section id="testing" class="invitation" aria-labelledby="access">
       <div>
-        <p><strong>Play is by personal invitation.</strong> If someone sent you the trailer, reply to them about an invite. For news about future tests, watch the <a href="https://github.com/mark-weeks/hello-nested-worlds-adventure">Enfolded repository</a>.</p>
-        <p>Testing takes place in a temporary world. Progress there can reset. The permanent world at enfolded.world has yet to launch.</p>
+        <span class="eyebrow">Invitation-only playtesting</span>
+        <h2 id="access">Help shape a world that’s just beginning.</h2>
+        <p>What made you linger? Which choice surprised you? We’re inviting a small group of explorers to help us understand what makes this world worth returning to.</p>
+        <p><strong>Play requires a personal invitation.</strong> If someone sent you the trailer, reply to them about an invite. For news of future tests, <a href="https://github.com/mark-weeks/hello-nested-worlds-adventure">watch the Enfolded repository on GitHub</a>.</p>
+        <p>Progress in the temporary playtest world can reset. The permanent world at enfolded.world has yet to launch.</p>
       </div>
     </section>
 
     <section class="columns" aria-labelledby="project">
-      <h2 id="project">Open source</h2>
+      <h2 id="project">About Enfolded</h2>
       <div>
-        <p>Enfolded takes its name from David Bohm’s <a href="https://en.wikipedia.org/wiki/Implicate_and_explicate_order">implicate order</a>, the idea that every part enfolds the whole. You can <a href="https://github.com/mark-weeks/hello-nested-worlds-adventure/blob/main/README.md#running-locally">run your own world locally</a> under the <a href="https://github.com/mark-weeks/hello-nested-worlds-adventure/blob/main/LICENSE">Apache 2.0 license</a>.</p>
+        <p>Enfolded takes its name from David Bohm’s <a href="https://en.wikipedia.org/wiki/Implicate_and_explicate_order">implicate order</a>, the idea that every part enfolds the whole. The game is open source. You can <a href="https://github.com/mark-weeks/hello-nested-worlds-adventure/blob/main/README.md#running-locally">run your own world locally</a> under the <a href="https://github.com/mark-weeks/hello-nested-worlds-adventure/blob/main/LICENSE">Apache 2.0 license</a>.</p>
         <details>
           <summary>Providers and models</summary>
           <p>Text tasks use Anthropic by default. Each task can select its own adapter. An OpenAI-compatible text adapter is available for evaluation. No production destination has been approved for it.</p>
