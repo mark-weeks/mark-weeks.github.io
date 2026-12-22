@@ -150,11 +150,20 @@
     .modes .puzzle { padding: 9.5% 4%; object-position: center 16%; background: #181e1d; }
     .modes .act { padding: 2% 4%; object-position: center 50%; background: #152122; }
 
-    /* The game scene occupies the top left 992 by 660 pixels of each 1440px screenshot. */
-    .journey a { aspect-ratio: 3 / 2; background: var(--ink); }
-    .journey img { width: 146%; max-width: none; }
-    .journey .eyebrow { margin: 1rem 0 .3rem; }
-    .journey p { color: #45392f; }
+    .chapter {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2.6rem 0 1.1rem;
+    }
+
+    .chapter::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .journey { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 0; gap: 1.5rem 1.25rem; }
+    .journey.places { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .journey .eyebrow { margin: .85rem 0 .2rem; letter-spacing: .1em; }
+    .journey figcaption { font: 1.35rem/1.2 var(--serif); }
+    .journey .number { color: #725c49; margin-right: .4rem; font-weight: 400; }
+    .closing { margin-top: 2.6rem; font: italic clamp(1.5rem, 3vw, 2rem)/1.3 var(--serif); text-align: center; text-wrap: balance; }
     .map { font-weight: 600; }
     .story { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem 6%; align-items: center; }
     .story h2 { margin-bottom: 1.3rem; }
@@ -184,7 +193,8 @@
       .hero, .columns, .modes, .story { grid-template-columns: 1fr; }
       .columns { gap: 1rem; }
       h1 { font-size: clamp(2.8rem, 10vw, 4.5rem); }
-      .journey { grid-template-columns: repeat(2, 1fr); }
+      .journey, .journey.places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .journey.places figure:first-child { grid-column: 1 / -1; }
       .modes figure { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: center; }
       .modes a { margin: 0; }
       .modes p { margin-bottom: 0; }
@@ -196,8 +206,13 @@
       nav { width: 100%; justify-content: space-between; gap: .5rem; font-size: .875rem; }
       video { aspect-ratio: auto 9 / 16; max-width: 22rem; margin-inline: auto; }
       .trailer figcaption { gap: .1rem 1rem; }
-      .journey, .modes figure { grid-template-columns: 1fr; }
-      .gallery { margin-top: 1.4rem; }
+      .modes figure { grid-template-columns: 1fr; }
+      .modes { margin-top: 1.4rem; }
+      .journey { gap: 1.25rem .8rem; }
+      .journey figcaption { font-size: 1.1rem; }
+      .journey .eyebrow { font-size: .7rem; letter-spacing: .06em; }
+      .chapter { margin: 2rem 0 1rem; font-size: 1.55rem; }
+      .journey .number { display: block; margin: 0 0 .1rem; }
       .modes figure { gap: 1rem; }
     }
 
@@ -247,7 +262,7 @@
     <section id="world" aria-labelledby="first">
       <span class="eyebrow">Your first few minutes</span>
       <h2 id="first">You arrive in a world already in motion.</h2>
-      <p class="lead intro">You might start in a gallery someone has just illuminated. Read what’s changed, follow a passage or stay and explore. Wherever you land, you have three ways to play.</p>
+      <p class="lead intro">You might arrive in <a href="/media/gallery.jpg">a gallery</a> someone just lit. Follow a passage, try to mend <a href="/media/instrument.jpg">a broken instrument</a> or help another traveler finish a puzzle. You choose what to pursue and when to move on.</p>
       <div class="gallery modes">
         <figure>
           <figcaption>
@@ -268,7 +283,7 @@
         <figure>
           <figcaption>
             <h3>Act</h3>
-            <p>Try to mend an instrument or slow a planet’s spin. Another traveler might change the conditions before your action takes effect.</p>
+            <p>Try to mend the instrument or slow a planet’s spin. Check <strong>Recent actions</strong> to see what changed and what’s still on its way.</p>
           </figcaption>
           <a href="/media/act.png"><img class="act" src="/media/act.png" width="798" height="964" loading="lazy"
             alt="Open the Act panel showing Mend, Engrave, Fracture and Polish for an object."></a>
@@ -278,78 +293,131 @@
 
     <section id="scales" aria-labelledby="inside">
       <h2 id="inside">How deep will you go?</h2>
-      <p class="lead intro">From a multiverse to a single particle, every place holds a question of its own. Follow one path inward through six of the eleven scales.</p>
-      <p>Open any scene for the full game view or <a class="map" href="/media/map.jpg">view the world map</a>.</p>
+      <p class="lead intro">Follow one path from the multiverse to an orchard on a distant planet. In the gallery, a harp glows in the dark. What would you find inside a single string?</p>
+      <p>Open any scene for a closer look or <a class="map" href="/media/map.jpg">view the world map</a>.</p>
+
+      <h3 class="chapter">The cosmos</h3>
       <div class="gallery journey">
         <figure>
-          <a href="/media/galaxy.jpg"><img src="/media/galaxy.jpg" width="1440" height="900" loading="lazy"
-            alt="Open Mossbound Bell Disc in a full screenshot. A stream of stars curves around a glowing core."></a>
+          <a href="/media/scales/multiverse.jpg"><img src="/media/scales/multiverse.webp" width="768" height="512" loading="lazy"
+            alt="Four luminous spheres of gold, red and blue nest inside a larger, translucent sphere."></a>
           <figcaption>
-            <span class="eyebrow">Galaxy</span>
-            <p>Find a planetary system among the stars of Mossbound Bell Disc.</p>
+            <span class="eyebrow"><span class="number">01</span>Multiverse</span>
+            Elder Reed Cosmos
           </figcaption>
         </figure>
         <figure>
-          <a href="/media/planet.jpg"><img src="/media/planet.jpg" width="1440" height="900" loading="lazy"
-            alt="Open Quiet Salt Anchorage in a full screenshot. Moons rise over the rim of a volcanic world."></a>
+          <a href="/media/scales/universe.jpg"><img src="/media/scales/universe.webp" width="768" height="512" loading="lazy"
+            alt="A web of glowing filaments connects galaxies across dark pockets of space."></a>
           <figcaption>
-            <span class="eyebrow">Planet</span>
-            <p>On Quiet Salt Anchorage, a day lasts 77.7 hours. Descend to the orchard terraces.</p>
+            <span class="eyebrow"><span class="number">02</span>Universe</span>
+            Ashen Ember Sphere
           </figcaption>
         </figure>
         <figure>
-          <a href="/media/gallery.jpg"><img src="/media/gallery.jpg" width="1440" height="900" loading="lazy"
-            alt="Open Broken Ember Gallery in a full screenshot. Light falls through tall arches onto a glowing instrument."></a>
+          <a href="/media/scales/galaxy.jpg"><img src="/media/scales/galaxy.webp" width="768" height="512" loading="lazy"
+            alt="A long stream of orange stars trails away from a bright galactic core."></a>
           <figcaption>
-            <span class="eyebrow">Room</span>
-            <p>Step into Broken Ember Gallery. What’s glowing at the far end of the hall?</p>
+            <span class="eyebrow"><span class="number">03</span>Galaxy</span>
+            Mossbound Bell Disc
           </figcaption>
         </figure>
         <figure>
-          <a href="/media/instrument.jpg"><img src="/media/instrument.jpg" width="1440" height="900" loading="lazy"
-            alt="Open Elder River Instrument in a full screenshot. Golden threads spiral through a damaged instrument."></a>
+          <a href="/media/scales/system.jpg"><img src="/media/scales/system.webp" width="768" height="512" loading="lazy"
+            alt="Twin beams shoot from a white star surrounded by a ring of asteroids and orbiting planets."></a>
           <figcaption>
-            <span class="eyebrow">Object</span>
-            <p>Look inside the Elder River Instrument and follow a thread of its woven light.</p>
-          </figcaption>
-        </figure>
-        <figure>
-          <a href="/media/molecule.jpg"><img src="/media/molecule.jpg" width="1440" height="900" loading="lazy"
-            alt="Open Distant River Chain in a full screenshot. A double spiral of golden bonds."></a>
-          <figcaption>
-            <span class="eyebrow">Molecule</span>
-            <p>Three bonds hold the Distant River Chain together. Follow one down to an atom.</p>
-          </figcaption>
-        </figure>
-        <figure>
-          <a href="/media/atom.jpg"><img src="/media/atom.jpg" width="1440" height="900" loading="lazy"
-            alt="Open Distant Tide Nuclide in a full screenshot. An electron circles the bright center of an atom."></a>
-          <figcaption>
-            <span class="eyebrow">Atom</span>
-            <p>Excite the Distant Tide Nuclide or go one step deeper to a subatomic particle.</p>
+            <span class="eyebrow"><span class="number">04</span>Planetary system</span>
+            Golden Anchor Accord
           </figcaption>
         </figure>
       </div>
+
+      <h3 class="chapter">A world within it</h3>
+      <div class="gallery journey places">
+        <figure>
+          <a href="/media/scales/planet.jpg"><img src="/media/scales/planet.webp" width="768" height="512" loading="lazy"
+            alt="Moons surround a cloud-streaked planet with green forests, glittering crystals and seams of lava."></a>
+          <figcaption>
+            <span class="eyebrow"><span class="number">05</span>Planet</span>
+            Quiet Salt Anchorage
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="/media/scales/region.jpg"><img src="/media/scales/region.webp" width="768" height="512" loading="lazy"
+            alt="Across a ravine, a golden doorway overlooks terraces stretching toward the setting sun."></a>
+          <figcaption>
+            <span class="eyebrow"><span class="number">06</span>Region</span>
+            Emberlit Orchard Terraces
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="/media/scales/room.jpg"><img src="/media/scales/room.webp" width="768" height="512" loading="lazy"
+            alt="A harp of glowing threads stands beside a dark globe in a shadowy gallery."></a>
+          <figcaption>
+            <span class="eyebrow"><span class="number">07</span>Room</span>
+            Broken Ember Gallery
+          </figcaption>
+        </figure>
+      </div>
+
+      <h3 class="chapter">Inside the instrument</h3>
+      <div class="gallery journey">
+        <figure>
+          <a href="/media/scales/object.jpg"><img src="/media/scales/object.webp" width="768" height="512" loading="lazy"
+            alt="Frost edges the curved surface of an instrument etched with branching patterns and golden spirals."></a>
+          <figcaption>
+            <span class="eyebrow"><span class="number">08</span>Object</span>
+            Elder River Instrument
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="/media/scales/molecule.jpg"><img src="/media/scales/molecule.webp" width="768" height="512" loading="lazy"
+            alt="A bright crack splits the bond between two glowing violet and pink spheres."></a>
+          <figcaption>
+            <span class="eyebrow"><span class="number">09</span>Molecule</span>
+            Distant River Chain
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="/media/scales/atom.jpg"><img src="/media/scales/atom.webp" width="768" height="512" loading="lazy"
+            alt="Blue electron clouds surround a red nucleus as a violet streak shoots outward."></a>
+          <figcaption>
+            <span class="eyebrow"><span class="number">10</span>Atom</span>
+            Distant Tide Nuclide
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="/media/scales/particle.jpg"><img src="/media/scales/particle.webp" width="768" height="512" loading="lazy"
+            alt="Ripples and fine rings of blue light encircle a single dark quark."></a>
+          <figcaption>
+            <span class="eyebrow"><span class="number">11</span>Subatomic particle</span>
+            Cedar Anchor Quark
+          </figcaption>
+        </figure>
+      </div>
+      <p class="closing">That quark is still inside the instrument, in the gallery, on the planet where you stood.</p>
     </section>
 
     <section class="story" aria-labelledby="history">
       <div>
-        <h2 id="history">Every action has a history.</h2>
-        <p>When Rowan found the Elder River Instrument, its woven light was damaged. Rowan chose <strong>Mend</strong>. The instrument improved from “damaged” to “worn.” The repair held through the next visit.</p>
-        <p>Open <strong>Recent actions</strong> to see how an attempt turned out. A change can travel beyond the instrument into the room that holds it, long after you’ve moved on.</p>
+        <span class="eyebrow">Two travelers, one constellation</span>
+        <h2 id="history">Open a room. Change a region.</h2>
+        <p>Iris cracked the lock on Mossbound Orchard Alcove. The room opened for everyone, and the danger level across Emberlit Orchard Terraces fell from 7 to 6.</p>
+        <p>Rowan solved the puzzle in Broken Ember Gallery. Danger dropped to 5. With both rooms solved, the region’s constellation lit up.</p>
+        <p>Under <strong>Puzzle</strong>, open <strong>Rooms and credit</strong> to see who answered each question and which rooms still need you.</p>
       </div>
       <figure class="receipt">
-        <a href="/media/receipt.png"><img src="/media/receipt.png" width="798" height="338" loading="lazy"
-          alt="Open Rowan’s result. Mend takes hold, the material settles at worn and more consequences are travelling."></a>
-        <figcaption>Rowan’s repair in a local game of Enfolded.</figcaption>
+        <a href="/media/constellation.png"><img src="/media/constellation.png" width="798" height="602" loading="lazy"
+          alt="Constellation complete. Iris solved Mossbound Orchard Alcove and Rowan solved Broken Ember Gallery, earning the first finish."></a>
+        <figcaption>Two test travelers in a local game of Enfolded.</figcaption>
       </figure>
     </section>
 
     <section class="columns" aria-labelledby="return">
       <h2 id="return">The world goes on without you.</h2>
       <div>
-        <p>Imagine coming back to find that someone solved the puzzle you left behind. One room remains. Answer its question and the whole region’s constellation lights up, with each solver’s name beside their answer.</p>
-        <p>Choose a traveler name and one of 16 avatars. Your invitation brings you back where you left off, even on another device. Your private Journal keeps your notes, your home bookmark and the puzzles you solved.</p>
+        <p>Leave a puzzle half finished and someone else might solve it before you return. Use <strong>Replay History</strong> to see how a place changed while you were away.</p>
+        <p>Choose a traveler name and one of 16 avatars. Save your personal play link to pick up where you left off, even on another device. Your private Journal keeps your notes, your home bookmark and the puzzles you solved.</p>
       </div>
     </section>
 
