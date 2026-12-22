@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A persistent, shared world at nested scales. Open source, and not yet hosted.">
+  <meta name="description" content="Explore eleven scales, solve puzzles together and speak to the places you visit. Enfolded is an open-source game in invitation-only testing.">
   <meta name="color-scheme" content="light">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Enfolded — a shared, persistent world">
-  <meta property="og:description" content="A persistent, shared world at nested scales. Open source, and not yet hosted.">
+  <meta property="og:description" content="Explore eleven scales, solve puzzles together and speak to the places you visit. Enfolded is an open-source game in invitation-only testing.">
   <meta property="og:url" content="https://mark-weeks.github.io/">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:image" content="https://mark-weeks.github.io/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -22,170 +23,243 @@
   <title>Enfolded — a shared, persistent world</title>
   <style>
     :root {
-      --bg: #f3eee6;
+      --paper: #f3eee6;
       --ink: #1b1612;
-      --link: #0a3d73;
-      --visited: #4c1d6e;
+      --copper: #8a471c;
       --line: #cfc6b8;
+      --serif: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
     }
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
-      margin: 0;
-      background: var(--bg);
+      margin: 0 auto;
+      width: min(90%, 74rem);
+      background: var(--paper);
       color: var(--ink);
-      font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
-      font-size: 1.125rem;
-      line-height: 1.6;
+      font: 1rem/1.6 "Segoe UI", system-ui, -apple-system, sans-serif;
     }
 
-    main,
-    footer {
-      width: calc(100% - 2.5rem);
-      max-width: 40rem;
-      margin-left: auto;
-      margin-right: auto;
+    a, summary {
+      color: var(--copper);
+      text-underline-offset: .2em;
     }
 
-    main {
-      padding-top: 2.5rem;
-      padding-bottom: 1rem;
-    }
+    a:hover, summary:hover { text-decoration: underline 2px; }
+    :focus-visible { outline: 3px solid var(--copper); outline-offset: 4px; }
+    p, figure { margin: 0; }
+    p + p { margin-top: 1em; }
+    section { padding-block: clamp(2.5rem, 5vw, 4.5rem); border-top: 1px solid var(--line); }
 
-    h1,
-    h2 {
-      font-family: Georgia, "Iowan Old Style", Palatino, "Palatino Linotype", serif;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    h1 {
-      margin: 0 0 0.75rem;
-      font-size: 2.5rem;
-    }
-
-    h2 {
-      margin: 2.25rem 0 0.75rem;
-      font-size: 1.5rem;
-    }
-
-    p,
-    ul {
-      margin: 0 0 1rem;
-    }
-
-    .lead {
-      font-size: 1.25rem;
-      line-height: 1.45;
-    }
-
-    a {
-      color: var(--link);
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.15em;
-    }
-
-    a:visited {
-      color: var(--visited);
-    }
-
-    a:hover {
-      text-decoration-thickness: 2px;
-    }
-
-    a:focus {
-      outline: 2px solid var(--ink);
-      outline-offset: 2px;
-    }
-
-    a:focus:not(:focus-visible) {
-      outline: none;
-    }
-
-    .read {
-      padding-left: 1.25rem;
-    }
-
-    .read li {
-      margin: 0.2rem 0;
-    }
-
-    footer {
-      margin-top: 2rem;
-      margin-bottom: 2.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--line);
-      font-size: 1rem;
-    }
-
-    footer p {
+    h1, h2, h3, .brand {
+      font-family: var(--serif);
+      font-weight: normal;
+      line-height: 1.06;
+      letter-spacing: -.035em;
       margin: 0;
     }
 
-    @media (max-width: 30rem) {
-      h1 {
-        font-size: 2.125rem;
-      }
+    h1 { font-size: clamp(3rem, 5.7vw, 4.75rem); }
+    h1 em { display: block; color: var(--copper); }
+    h2 { font-size: clamp(2.25rem, 4vw, 3.25rem); }
+    h3 { font-size: 1.75rem; margin: .45rem 0 .75rem; }
+    .lead { font-size: clamp(1.1rem, 1.5vw, 1.25rem); margin: 1.4rem 0 1.7rem; }
+
+    header, nav, .brand, footer, .formats, .links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .6rem 1.5rem;
+    }
+
+    header, footer { justify-content: space-between; padding: 1.4rem 0; font-size: .95rem; }
+    .brand { gap: .7rem; font-size: 2rem; }
+    nav a { color: inherit; text-decoration: none; }
+    nav a:last-child { color: var(--copper); }
+
+    .hero, .columns, .gallery {
+      display: grid;
+      gap: 2rem 5%;
+    }
+
+    .hero { grid-template-columns: 38% 57%; align-items: center; }
+    .columns { grid-template-columns: 30% 1fr; }
+    .columns > div { max-width: 43rem; }
+    .gallery { grid-template-columns: repeat(3, 1fr); column-gap: 2.5%; margin-top: 2rem; }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font-weight: 600;
+      font-size: .95rem;
+    }
+
+    .status::before {
+      content: "";
+      width: .55rem;
+      height: .55rem;
+      border-radius: 50%;
+      background: #ab5b1c;
+      box-shadow: 0 0 0 4px #ecdcc8;
+      margin-left: 4px;
+    }
+
+    video, .gallery img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--ink);
+      border-radius: .5rem;
+    }
+
+    video { aspect-ratio: auto 16 / 9; object-fit: contain; }
+    .trailer { font-size: .9rem; }
+    .formats { justify-content: space-between; margin-top: .8rem; gap: .3rem 1rem; }
+    .formats span { display: flex; gap: .9rem; }
+    details { margin-top: .5rem; }
+    summary { cursor: pointer; width: fit-content; }
+    details p { margin-top: .75rem; }
+
+    .gallery a { display: block; cursor: zoom-in; }
+    .gallery a:hover img { outline: 3px solid var(--copper); outline-offset: 3px; }
+    .scale {
+      display: block;
+      margin-top: 1.25rem;
+      font: 650 .78rem/1.4 system-ui, sans-serif;
+      color: var(--copper);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .gallery figcaption { color: #45392f; }
+    .gallery h3 { color: var(--ink); }
+    .links { margin-top: 1.5rem; }
+    footer { border-top: 1px solid var(--line); padding-bottom: 2.5rem; }
+
+    @media (max-width: 58rem) {
+      body { max-width: 42rem; }
+      .hero, .columns, .gallery { grid-template-columns: 1fr; }
+      .columns { gap: 1rem; }
+      h1 { font-size: clamp(2.8rem, 10vw, 4.5rem); }
+      .gallery { gap: 2.75rem; }
+    }
+
+    @media (max-width: 36rem) {
+      nav { width: 100%; justify-content: space-between; gap: .5rem; font-size: .875rem; }
+      video { aspect-ratio: auto 9 / 16; max-width: 22rem; margin-inline: auto; }
     }
   </style>
 </head>
 <body>
+  <header>
+    <div class="brand"><img src="/favicon.svg" width="44" height="44" alt="">Enfolded</div>
+    <nav aria-label="Main">
+      <a href="#world">The world</a>
+      <a href="#testing">Playtesting</a>
+      <a href="https://github.com/mark-weeks/hello-nested-worlds-adventure">GitHub</a>
+    </nav>
+  </header>
   <main>
-    <header>
-      <h1>Enfolded</h1>
-      <p class="lead">A shared, persistent world, inhabited at the same time by people and AI agents, nested from a multiverse down to a particle.</p>
-    </header>
+    <section class="hero" aria-labelledby="intro">
+      <div>
+        <h1 id="intro">One world, <em>eleven scales.</em></h1>
+        <p class="lead">A planet takes 8.3 hours to turn. You could slow its spin. But what if you asked the planet first?</p>
+        <p>In Enfolded, people and AI travelers share a world that remembers what they do, from the multiverse down to a single particle.</p>
+        <p><a class="status" href="#testing">Invitation-only playtesting</a></p>
+      </div>
+      <figure class="trailer">
+        <video controls playsinline preload="none" width="1920" height="1080"
+               poster="/media/orchard.jpg" aria-label="Enfolded game trailer">
+          <source media="(max-width: 36rem)" src="/media/enfolded-vertical.mp4" type="video/mp4">
+          <source src="/media/enfolded.mp4" type="video/mp4">
+        </video>
+        <figcaption>
+          <div class="formats">
+            <strong>Game trailer · 40 seconds</strong>
+            <span><a href="/media/enfolded.mp4">Landscape</a><a href="/media/enfolded-vertical.mp4">Portrait</a></span>
+          </div>
+          <details>
+            <summary>Read the trailer</summary>
+            <p>Instrumental music plays. Ten thousand people live on Still Shadow Refuge, a planet with an 8.3-hour day. A traveler considers slowing its spin and asks, “Would you like a longer day?”</p>
+            <p>The planet replies, “No—I’m content with my short 8.3-hour day. The cloud forest gets its light in a quick, gentle measure, and my one moon keeps the long breathing of the rain in step.”</p>
+            <p>A slower spin could ripple out to the galaxy. The traveler leaves the day alone and heads below the steppe. A sealed room gives them four tries to find a three-digit code. The room opens for everyone. Eleven other places feel the change.</p>
+            <p>The Enfolded spiral appears with the words “Reply for a playtest invite.” <a href="#testing">How invitations work</a></p>
+          </details>
+        </figcaption>
+      </figure>
+    </section>
 
-    <p>Enfolded is open source. enfolded.world is the launch target, and the hosted world is not deployed. This page is an introduction: what the project is, who it is for, how to ask for an invite, and what comes next.</p>
+    <section id="world" aria-labelledby="inside">
+      <h2 id="inside">Inside a single room</h2>
+      <p class="lead">Step into the gallery, then into the instrument it holds. Go deeper still to reach a molecule.</p>
+      <div class="gallery">
+        <figure>
+          <a href="/media/gallery.jpg"><img src="/media/gallery.jpg" width="1440" height="900" loading="lazy"
+            alt="Full screenshot of Broken Ember Gallery with its letter puzzle and two unsolved rooms in the constellation"></a>
+          <figcaption>
+            <span class="scale">Room</span>
+            <h3>Broken Ember Gallery</h3>
+            <p>Everyone shares the same puzzle and the same pool of attempts. Solve it and your name stays with the answer. Solve every room in the region together to light its constellation.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="/media/instrument.jpg"><img src="/media/instrument.jpg" width="1440" height="900" loading="lazy"
+            alt="Full screenshot of the glowing Elder River Instrument with options to mend, engrave, fracture or polish it"></a>
+          <figcaption>
+            <span class="scale">Object</span>
+            <h3>Elder River Instrument</h3>
+            <p>The instrument is damaged. Try to mend it, then check what changed. The next traveler will find the instrument as you left it.</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <a href="/media/molecule.jpg"><img src="/media/molecule.jpg" width="1440" height="900" loading="lazy"
+            alt="Full screenshot of the helical Distant River Chain with actions to change its bonds and shape"></a>
+          <figcaption>
+            <span class="scale">Molecule</span>
+            <h3>Distant River Chain</h3>
+            <p>Follow a thread of the instrument down to its bonds. Try folding the molecule or breaking a bond. A strong enough change can travel back out through the world around it.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
 
-    <h2>What it is</h2>
-    <p>Enfolded is one shared world for every person and agent. It is designed as one history that later players inherit, and it is built for people and AI agents to be in it together. A first visit drops you into the middle of a world already in motion. A returning player resumes their last place in that world, including on another device.</p>
-    <p>The world is nested eleven scales deep, from the largest inward: Multiverse, Universe, Galaxy, Planetary System, Planet, Region, Room, Object, Molecule, Atom, and Subatomic Particle.</p>
-    <p>The map and the scene are two ways into the same world. Each offers Speak, Puzzle, and Act. Act has four actions at each scale. You can combine them in order, or describe an intention. A clear submission commits an attempt. What follows comes from the conditions that attempt meets, and you learn it as it settles. From a place, you can move up or down.</p>
-    <p>The repository includes a cast of twelve agents who travel the same world. Places can speak in a model-backed voice drawn from what they are and what has happened there.</p>
-    <p>The name comes from David Bohm’s <a href="https://en.wikipedia.org/wiki/Implicate_and_explicate_order">implicate order</a>: the idea that every part enfolds the whole.</p>
+    <section class="columns" aria-labelledby="return">
+      <h2 id="return">When you return</h2>
+      <div>
+        <p>Choose a traveler name and one of 16 avatars. Come back on another device and you’ll pick up where you left off. Your private Journal keeps your notes, your home bookmark and the puzzles you helped solve.</p>
+        <p>Ask a place what it remembers, or speak with an AI traveler nearby. These exchanges become part of the world’s shared history. Other players can read them too.</p>
+      </div>
+    </section>
 
-    <h2>Providers and models</h2>
-    <p>Enfolded is designed so providers and models can be replaced. Its identity is the world, the memory, and the rules of play. The provider and model decision records that as policy: choices are meant to follow quality, capability, reliability, and cost, and no provider or model family has a permanent preference.</p>
-    <p>The current text adapter is Anthropic. Optional scene images use fal.ai. There is no multi-provider selector. A model name stays on that text adapter. Another provider needs its own adapter and a check before it can take a task.</p>
+    <section id="testing" class="columns" aria-labelledby="access">
+      <h2 id="access">Playtesting</h2>
+      <div>
+        <p><strong>Play is by personal invitation.</strong> If someone sent you the trailer, reply to them about an invite. For news about future tests, watch the <a href="https://github.com/mark-weeks/hello-nested-worlds-adventure">Enfolded repository</a>.</p>
+        <p>Testing takes place in a temporary world. Progress there can reset. The permanent world at enfolded.world has yet to launch.</p>
+      </div>
+    </section>
 
-    <h2>Who it is for</h2>
-    <p>For people who want to explore a world that is already underway, and for the agents who inhabit it with them. Playing, saying what you noticed, and helping a newcomer are enough to take part.</p>
-
-    <h2>Where things stand</h2>
-    <p>Status as of 2026-10-31, Enfolded main at a9c62ac.</p>
-    <p>Nothing is deployed. The chronicle, the world’s saved history, has no entries yet. The launch gates still open include human pilot evidence, hosted recovery, live-model quality, and the hosted runtime on cohort devices.</p>
-    <p>Two QA prereleases, v0.1.1-qa.1 (2026-08-30) and v0.1.1-qa.2 (2026-08-31), were cut for local QA.</p>
-    <p>Journal, profile, and actions are implemented. Automated tests cover that implementation. What new players make of them is still unmeasured. The invited study below is still ahead, and no cohort data is recorded.</p>
-    <p>Instructions for a <a href="https://github.com/mark-weeks/hello-nested-worlds-adventure/blob/main/README.md#running-locally">local copy</a> are in the repository README.</p>
-
-    <h2>Ask for an invite</h2>
-    <p>Invites are personal: the maintainer mints a key for a named person or sends a single-use registration link. The pilot protocol describes a first look at 2–3 newcomers on a temporary staging world, then 8–12 people on one continuing world for seven days each.</p>
-    <p>Invites open when a cohort is scheduled. Watch the <a href="https://github.com/mark-weeks/hello-nested-worlds-adventure">Enfolded repository</a> for news.</p>
-
-    <h2>What comes next</h2>
-    <p>The next step is that small invited study: whether people become curious, whether consequences are understandable, and whether there is a reason to return to the same world.</p>
-    <p>Later work is meant to follow what the study shows. Rankings, spoken input and playback, crafting, guilds, and expanded agent cognition sit outside this beta-readiness batch.</p>
-
-    <h2>Read</h2>
-    <ul class="read">
-      <li><a href="https://github.com/mark-weeks/hello-nested-worlds-adventure/tree/main/docs">Documentation</a></li>
-      <li><a href="https://github.com/mark-weeks/hello-nested-worlds-adventure/blob/main/CONTRIBUTING.md">Contributing</a></li>
-      <li><a href="https://github.com/mark-weeks/hello-nested-worlds-adventure/blob/main/docs/decisions/ADR-034-provider-and-model-optionality.md">Provider and model decision</a></li>
-      <li><a href="https://github.com/mark-weeks/hello-nested-worlds-adventure/blob/main/docs/evaluation/2026-09-12-pilot-protocol.md">Pilot protocol</a></li>
-      <li><a href="https://github.com/mark-weeks/hello-nested-worlds-adventure/blob/main/docs/evaluation/2026-10-03-beta-readiness.md">Beta readiness</a></li>
-      <li><a href="https://github.com/mark-weeks/hello-nested-worlds-adventure/blob/main/docs/roadmap/README.md">Roadmap</a></li>
-      <li><a href="https://github.com/mark-weeks/hello-nested-worlds-adventure/blob/main/LICENSE">Apache License 2.0</a></li>
-    </ul>
+    <section class="columns" aria-labelledby="project">
+      <h2 id="project">Open source</h2>
+      <div>
+        <p>Enfolded takes its name from David Bohm’s <a href="https://en.wikipedia.org/wiki/Implicate_and_explicate_order">implicate order</a>, the idea that every part enfolds the whole. You can <a href="https://github.com/mark-weeks/hello-nested-worlds-adventure/blob/main/README.md#running-locally">run your own world locally</a> under the <a href="https://github.com/mark-weeks/hello-nested-worlds-adventure/blob/main/LICENSE">Apache 2.0 license</a>.</p>
+        <details>
+          <summary>Providers and models</summary>
+          <p>Text tasks use Anthropic by default. Each task can select its own adapter. An OpenAI-compatible text adapter is available for evaluation. No production destination has been approved for it.</p>
+          <p>The hosted <a href="https://github.com/mark-weeks/hello-nested-worlds-adventure/blob/main/docs/development/model-policy.md">model policy</a> controls which models can run and how much they can spend. It also governs optional scene images through an OpenAI-compatible image endpoint. Local worlds without a policy can use fal.ai for images.</p>
+        </details>
+        <div class="links">
+          <a href="https://github.com/mark-weeks/hello-nested-worlds-adventure/tree/main/docs">Documentation</a>
+          <a href="https://github.com/mark-weeks/hello-nested-worlds-adventure/blob/main/docs/roadmap/README.md">Roadmap</a>
+          <a href="https://github.com/mark-weeks/hello-nested-worlds-adventure/blob/main/CONTRIBUTING.md">Contributing</a>
+        </div>
+      </div>
+    </section>
   </main>
   <footer>
-    <p>Maintained by <a href="https://github.com/mark-weeks">Mark Weeks</a>. <a href="https://markweeks.dev">markweeks.dev</a> · <a href="https://multilogue.io">Multilogue</a></p>
+    <span>Maintained by <a href="https://github.com/mark-weeks">Mark Weeks</a></span>
+    <span><a href="https://markweeks.dev">markweeks.dev</a> · <a href="https://multilogue.io">Multilogue</a></span>
   </footer>
 </body>
 </html>
