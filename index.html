@@ -106,7 +106,7 @@
       margin-left: 4px;
     }
 
-    video, .gallery img {
+    video, .gallery img, .gameplay img {
       width: 100%;
       height: auto;
       display: block;
@@ -138,8 +138,11 @@
 
     .gallery figure { display: flex; flex-direction: column; }
     .gallery a { display: block; overflow: hidden; border-radius: .5rem; cursor: zoom-in; }
-    .gallery a:hover, .receipt a:hover { outline: 2px solid var(--copper); outline-offset: 3px; }
+    .gallery a:hover, .receipt a:hover, .gameplay a:hover img { outline: 2px solid var(--copper); outline-offset: 3px; }
     .gallery img { border-radius: 0; }
+    .gameplay > a { display: block; cursor: zoom-in; }
+    .gameplay figcaption { margin-top: .7rem; font-size: .95rem; }
+    .gameplay figcaption a { display: inline-block; }
     .modes p { margin-bottom: 1.4rem; }
     .modes h3 { font-size: 2.1rem; color: var(--copper); }
 
@@ -154,10 +157,11 @@
       display: flex;
       align-items: center;
       gap: 1rem;
-      margin: 2.6rem 0 1.1rem;
+      margin: 2.6rem 0 .55rem;
     }
 
     .chapter::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .chapter + p { margin-bottom: 1.2rem; }
     .journey { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 0; gap: 1.5rem 1.25rem; }
     .journey.places { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .journey .eyebrow { margin: .85rem 0 .2rem; letter-spacing: .1em; }
@@ -167,6 +171,11 @@
     .map { font-weight: 600; }
     .story { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem 6%; align-items: center; }
     .story h2 { margin-bottom: 1.3rem; }
+    .story table { width: 100%; margin: 1.25rem 0; border-collapse: collapse; line-height: 1.4; }
+    .story th, .story td { padding: .7rem .8rem .7rem 0; border-bottom: 1px solid var(--line); text-align: left; }
+    .story thead th { color: var(--copper); font-size: .9rem; }
+    .story tr > :last-child { padding-right: 0; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .story td:last-child { font: 1.45rem var(--serif); }
     .receipt { max-width: 28rem; }
     .receipt a { display: block; cursor: zoom-in; }
     .receipt img { width: 100%; display: block; height: auto; }
@@ -185,6 +194,7 @@
     .invitation .eyebrow, .invitation a { color: #f6c184; }
     .invitation a:focus-visible { outline-color: #f6c184; }
     .invitation h2 { margin-bottom: 1.5rem; text-wrap: balance; }
+    .study { border-top: 1px solid #f3eee655; padding-top: 1rem; font-size: .95rem; }
     .invitation + section { border: 0; }
     footer { border-top: 1px solid var(--line); padding-bottom: 2.5rem; }
 
@@ -211,7 +221,7 @@
       .journey { gap: 1.25rem .8rem; }
       .journey figcaption { font-size: 1.1rem; }
       .journey .eyebrow { font-size: .7rem; letter-spacing: .06em; }
-      .chapter { margin: 2rem 0 1rem; font-size: 1.55rem; }
+      .chapter { margin-top: 2rem; font-size: 1.55rem; }
       .journey .number { display: block; margin: 0 0 .1rem; }
       .modes figure { gap: 1rem; }
     }
@@ -236,7 +246,8 @@
       <div>
         <h1 id="intro">One world, <em>eleven scales.</em></h1>
         <p class="lead">A planet takes 8.3 hours to turn. You could slow its spin. But what if you asked the planet first?</p>
-        <p>Enfolded is a multiplayer exploration and puzzle game. You share a universe with other people and AI travelers. What you change becomes part of the world they discover.</p>
+        <p>Enfolded is a multiplayer exploration and puzzle game where worlds exist inside worlds. Talk to planets, unlock rooms and explore the particles inside an instrument.</p>
+        <p>You share this world with other people and AI travelers. What you change becomes part of the world they discover.</p>
         <p><a class="status" href="#testing">Play by invitation</a></p>
       </div>
       <figure class="trailer">
@@ -261,8 +272,13 @@
 
     <section id="world" aria-labelledby="first">
       <span class="eyebrow">Your first few minutes</span>
-      <h2 id="first">You arrive in a world already in motion.</h2>
-      <p class="lead intro">You might arrive in <a href="/media/gallery.jpg">a gallery</a> someone just lit. Follow a passage, try to mend <a href="/media/instrument.jpg">a broken instrument</a> or help another traveler finish a puzzle. You choose what to pursue and when to move on.</p>
+      <h2 id="first">Choose your own path.</h2>
+      <p class="lead intro">There’s no fixed starting point. Wherever you arrive, follow a passage into something smaller, step out into the world that holds it or open the <a href="/media/map.jpg">world map</a> to find your bearings.</p>
+      <figure class="gameplay">
+        <a href="/media/quiet-salt-anchorage.webp"><img src="/media/quiet-salt-anchorage.webp" width="1935" height="1275" loading="lazy"
+          alt="Full game screen at Quiet Salt Anchorage. Beneath the planet, passages lead out to Golden Anchor Accord and down to two regions. Beside it, Act offers Seed, Rewild, Hasten and Slow."></a>
+        <figcaption>Choose <strong>Emberlit Orchard Terraces</strong> to visit the orchard, or stay on Quiet Salt Anchorage and ask about its 77.7-hour day. <a href="/media/quiet-salt-anchorage.webp">Open the full screenshot</a></figcaption>
+      </figure>
       <div class="gallery modes">
         <figure>
           <figcaption>
@@ -283,7 +299,7 @@
         <figure>
           <figcaption>
             <h3>Act</h3>
-            <p>Try to mend the instrument or slow a planet’s spin. Check <strong>Recent actions</strong> to see what changed and what’s still on its way.</p>
+            <p>Try to mend an instrument or slow a planet’s spin. Check <strong>Recent actions</strong> to see what changed and what’s still on its way.</p>
           </figcaption>
           <a href="/media/act.png"><img class="act" src="/media/act.png" width="798" height="964" loading="lazy"
             alt="Open the Act panel showing Mend, Engrave, Fracture and Polish for an object."></a>
@@ -297,6 +313,7 @@
       <p>Open any scene for a closer look or <a class="map" href="/media/map.jpg">view the world map</a>.</p>
 
       <h3 class="chapter">The cosmos</h3>
+      <p>Explore galaxies, try to align a planetary system and watch the effects unfold over time.</p>
       <div class="gallery journey">
         <figure>
           <a href="/media/scales/multiverse.jpg"><img src="/media/scales/multiverse.webp" width="768" height="512" loading="lazy"
@@ -333,6 +350,7 @@
       </div>
 
       <h3 class="chapter">A world within it</h3>
+      <p>Talk to a planet, unlock a sealed room or discover what another traveler left behind.</p>
       <div class="gallery journey places">
         <figure>
           <a href="/media/scales/planet.jpg"><img src="/media/scales/planet.webp" width="768" height="512" loading="lazy"
@@ -361,6 +379,7 @@
       </div>
 
       <h3 class="chapter">Inside the instrument</h3>
+      <p>Mend the instrument, trace a chain of molecules or observe a single particle.</p>
       <div class="gallery journey">
         <figure>
           <a href="/media/scales/object.jpg"><img src="/media/scales/object.webp" width="768" height="512" loading="lazy"
@@ -401,10 +420,20 @@
     <section class="story" aria-labelledby="history">
       <div>
         <span class="eyebrow">Two travelers, one constellation</span>
-        <h2 id="history">Open a room. Change a region.</h2>
-        <p>Iris cracked the lock on Mossbound Orchard Alcove. The room opened for everyone, and the danger level across Emberlit Orchard Terraces fell from 7 to 6.</p>
-        <p>Rowan solved the puzzle in Broken Ember Gallery. Danger dropped to 5. With both rooms solved, the region’s constellation lit up.</p>
-        <p>Under <strong>Puzzle</strong>, open <strong>Rooms and credit</strong> to see who answered each question and which rooms still need you.</p>
+        <h2 id="history">Two puzzles. One safer region.</h2>
+        <p>In Emberlit Orchard Terraces, solving a puzzle in one room lowered the danger across the whole region.</p>
+        <table aria-label="Danger in Emberlit Orchard Terraces after each solve">
+          <thead>
+            <tr><th scope="col">Traveler</th><th scope="col">What changed</th><th scope="col">Danger</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">At first</th><td>Both rooms were unsolved.</td><td>7/10</td></tr>
+            <tr><th scope="row">Iris</th><td>Unlocked Mossbound Orchard Alcove for everyone.</td><td>6/10</td></tr>
+            <tr><th scope="row">Rowan</th><td>Solved the puzzle in Broken Ember Gallery.</td><td>5/10</td></tr>
+          </tbody>
+        </table>
+        <p>The constellation lit up. Both travelers earned credit, and the next visitor would arrive in a safer orchard.</p>
+        <p>Open <strong>Rooms and credit</strong> under <strong>Puzzle</strong> to see who helped and which rooms still need you.</p>
       </div>
       <figure class="receipt">
         <a href="/media/constellation.png"><img src="/media/constellation.png" width="798" height="602" loading="lazy"
@@ -416,18 +445,19 @@
     <section class="columns" aria-labelledby="return">
       <h2 id="return">The world goes on without you.</h2>
       <div>
-        <p>Leave a puzzle half finished and someone else might solve it before you return. Use <strong>Replay History</strong> to see how a place changed while you were away.</p>
-        <p>Choose a traveler name and one of 16 avatars. Save your personal play link to pick up where you left off, even on another device. Your private Journal keeps your notes, your home bookmark and the puzzles you solved.</p>
+        <p>Imagine solving the first puzzle and leaving the second room locked. When you return, the passage is open. A new name appears beside yours in the constellation. Who finished what you started?</p>
+        <p>Use <strong>Replay History</strong> to see what happened while you were away. Your <strong>Journal</strong> keeps your private notes, home bookmark and contributions.</p>
       </div>
     </section>
 
     <section id="testing" class="invitation" aria-labelledby="access">
       <div>
         <span class="eyebrow">Invitation-only playtesting</span>
-        <h2 id="access">Help shape a world that’s just beginning.</h2>
-        <p>What made you linger? Which choice surprised you? We’re inviting a small group of explorers to help us understand what makes this world worth returning to.</p>
-        <p><strong>Play requires a personal invitation.</strong> If someone sent you the trailer, reply to them about an invite. For news of future tests, <a href="https://github.com/mark-weeks/hello-nested-worlds-adventure">watch the Enfolded repository on GitHub</a>.</p>
-        <p>Progress in the temporary playtest world can reset. The permanent world at enfolded.world has yet to launch.</p>
+        <h2 id="access">Be among the first to explore Enfolded.</h2>
+        <p>We’re inviting a small group of curious travelers to help shape this shared world. Explore somewhere unexpected. Ask a question we haven’t thought of. Tell us what made you want to come back.</p>
+        <p><strong>Already invited?</strong> Open the personal invitation you received to get started. Save your play link to return.</p>
+        <p><strong>Interested in a future playtest?</strong> Reply to the person who shared Enfolded with you or <a href="https://github.com/mark-weeks/hello-nested-worlds-adventure">watch the project on GitHub</a> for updates.</p>
+        <p class="study">This invitation-only playtest is for adults aged 18 and over. We record gameplay and screen replays to understand how people play. The test world is temporary and progress may reset. The permanent world at enfolded.world has yet to launch.</p>
       </div>
     </section>
 
