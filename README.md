@@ -12,6 +12,8 @@ The public page describes invitation-only testing on a temporary world. Check th
 
 The spiral SVG and ICO come from [Enfolded #241](https://github.com/mark-weeks/hello-nested-worlds-adventure/pull/241). The PNG icons are renders of the same SVG.
 
+The eleven illustrations in [`media/scales/`](media/scales/) follow one path through the staging world (seed 382), from Elder Reed Cosmos to Cedar Anchor Quark. Each 768 × 512 WebP preview links to its 1536 × 1024 JPEG from staging. When refreshing a scene, wait for the generated image to finish, verify its place in the path and update both files and the alt text. Keep invitations, play links and credentials out of the site.
+
 The gameplay screenshots in `media/` come from a disposable local world (seed 382). The two test travelers in `constellation.png` solved different rooms in Emberlit Orchard Terraces. After each solve, the region’s danger level fell by one. The interaction close-ups show the local Puzzle and Act panels and a conversation from the portrait trailer. The original 40-second trailer has landscape and portrait versions. Native video controls and a media query handle playback without scripts.
 
 To check the page locally, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and visit http://127.0.0.1:8000/. Reload at phone and desktop widths to check the video sources, expand the transcript, and open the map and each screenshot at full size. Check that all eleven scales appear in order, grouped into rows of four, three and four on desktop and two columns on phones, with the planet spanning both columns.
